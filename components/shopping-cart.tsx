@@ -107,7 +107,7 @@ export function ShoppingCartButton() {
                         />
                         <div className="flex-1">
                           <h4 className="font-medium text-sm">{item.name}</h4>
-                          <p className="text-primary font-semibold">₡{item.price.toLocaleString()}</p>
+                          <p className="text-primary font-semibold">${item.price.toLocaleString()}</p>
                           <div className="flex items-center gap-2 mt-2">
                             <Button
                               variant="outline"
@@ -146,7 +146,7 @@ export function ShoppingCartButton() {
               <div className="border-t pt-4">
                 <div className="flex justify-between items-center mb-4">
                   <span className="font-semibold">Total:</span>
-                  <span className="font-bold text-lg text-primary">₡{totalPrice.toLocaleString()}</span>
+                  <span className="font-bold text-lg text-primary">${totalPrice.toLocaleString()}</span>
                 </div>
                 <div className="space-y-2">
                   <Button className="w-full" size="lg">
