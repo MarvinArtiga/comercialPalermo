@@ -7,6 +7,7 @@ import { ShoppingCartButton } from "@/components/shopping-cart"
 import { Menu, Search, User, LogOut } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import {  LogIn } from "lucide-react"
 
 interface ClientLayoutProps {
   children: React.ReactNode
@@ -27,7 +28,7 @@ export function ClientLayout({ children }: ClientLayoutProps) {
         <div className="container mx-auto px-4 lg:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link href="/tienda" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3">
               <img src="/logo.png" alt="Comercial Palermo" className="w-10 h-10 object-contain" />
               <div className="hidden sm:block">
                 <h1 className="font-bold text-foreground">Comercial Palermo</h1>
@@ -37,7 +38,7 @@ export function ClientLayout({ children }: ClientLayoutProps) {
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-6">
-              <Link href="/tienda" className="text-foreground hover:text-primary transition-colors">
+              <Link href="/" className="text-foreground hover:text-primary transition-colors">
                 Inicio
               </Link>
               <Link href="/tienda/productos" className="text-foreground hover:text-primary transition-colors">
@@ -60,21 +61,25 @@ export function ClientLayout({ children }: ClientLayoutProps) {
             {/* Actions */}
             <div className="flex items-center gap-2">
               {/* Search */}
-              <Button variant="ghost" size="sm" className="hidden sm:flex">
+              {/* <Button variant="ghost" size="sm" className="hidden sm:flex">
                 <Search className="w-4 h-4" />
-              </Button>
+              </Button> */}
 
               <ShoppingCartButton />
 
               {/* User Menu */}
-              <div className="hidden sm:flex items-center gap-2">
-                <Button variant="ghost" size="sm">
+               <div className="hidden sm:flex items-center gap-2">
+                {/* <Button variant="ghost" size="sm">
                   <User className="w-4 h-4" />
+                </Button> */}
+               {/* Admin Login Button */}
+              <Link href="/admin/login">
+                <Button variant="outline" size="sm" className="hidden sm:flex items-center gap-2 bg-transparent">
+                  <LogIn className="w-4 h-4" />
+                  Admin
                 </Button>
-                <Button variant="ghost" size="sm" onClick={handleLogout}>
-                  <LogOut className="w-4 h-4" />
-                </Button>
-              </div>
+              </Link>
+              </div> 
 
               {/* Mobile Menu */}
               <Button
